@@ -8,6 +8,7 @@ public class MenuManager : MonoBehaviour
     public static MenuManager Instance;
     public MneuGameNameEffect mneuGameNameEffect;
     public TweenPanel playButtontween;
+    public TweenPanel multiplayerButtontween;
     public Button playButton;
     private void Awake()
     {
@@ -21,6 +22,7 @@ public class MenuManager : MonoBehaviour
         //PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 0);
         //PlayerPrefs.SetInt(ShapeData.TutorialCodePref, 0);
         TweenPanelStatus(playButtontween, false, 0);
+        TweenPanelStatus(multiplayerButtontween, false, 0);
         playButton.onClick.AddListener(StartGame);
 
     }
@@ -28,6 +30,7 @@ public class MenuManager : MonoBehaviour
     {
         mneuGameNameEffect.SetUp();
         TweenPanelStatus(playButtontween, true, 0.3f);
+        TweenPanelStatus(multiplayerButtontween, true, 0.4f);
     }
 
     private void TweenPanelStatus(TweenPanel tweenpanel, bool isFinal, float time)

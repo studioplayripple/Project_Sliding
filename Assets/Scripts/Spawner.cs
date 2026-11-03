@@ -14,7 +14,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private AudioSource[] audioSfx;
 
     [Header("Spawn Settings")]
-    private float shapeSpawnDiff = 2f;
+    private float shapeSpawnDiff = 3.5f;
     private float starSpawnDiff = 1.5f;
 
     [Header("Collision")]
@@ -36,16 +36,12 @@ public class Spawner : MonoBehaviour
     private List<ShapeMovement> shapesRef = new List<ShapeMovement>();
     private bool isTutorial;
     private int tutorialCode = 0;
-    private int gateCount = 0;
-
-    
 
     public void SpawnShapes(List<ShapeCode> shapecodes, int maxcoin, int maxpoint, int obsIndex, int obsLevel)
     {
         if(shapeData == null)
             shapeData = ShapeData.Instance;
 
-        gateCount = 0;
         yInstaPos = Vector2.zero;
         CheckForGate(obsIndex, obsLevel);
         StartCoroutine(SpawnShapeCO(shapecodes, maxcoin, maxpoint));
@@ -54,7 +50,6 @@ public class Spawner : MonoBehaviour
     private void CheckForGate(int obsIndex, int obstaclelevel)
     {
         floorSpawnRef = Instantiate(floorDataRefPrefab[obstaclelevel], transform);
-        spawnedObjects.Add(floorSpawnRef.gameObject);
         floorSpawnRef.transform.localPosition = Vector2.zero;
         yInstaPos = floorSpawnRef.SpawnYPosition(obsIndex);
         SpawnObject();
@@ -82,7 +77,6 @@ public class Spawner : MonoBehaviour
                 spawnmove.transform.position = spawnPosition;
                 spawnmove.transform.rotation = rot;
                 spawnmove.SetUp(shapecode, maxpoint, shape.colorGradient, this);
-                spawnedObjects.Add(spawnmove.gameObject);
                 shapesRef.Add(spawnmove);
                 currentSpawnPoints.RemoveAt(rand);
             }
@@ -105,10 +99,10 @@ public class Spawner : MonoBehaviour
         HasGameRunning = true;
         for (float j = yInstaPos.y; j > yInstaPos.x; j -= shapeSpawnDiff)
         {
-            for (float k = -12; k < 13; k += shapeSpawnDiff)
+            for (float k = -12f; k < 13; k += shapeSpawnDiff)
             {
                 Vector2 spawnPosition = new Vector2(k, j);
-                if (!HasObstacleHit(spawnPosition, 1))
+                if (!HasObstacleHit(spawnPosition, 2f))
                 {
                     currentSpawnPoints.Add(spawnPosition);
                 }
@@ -137,8 +131,8 @@ public class Spawner : MonoBehaviour
         {
             floorSpawnRef.DisableMaskObjects();
         }
-        //print(starSpawnPoints.Count);
-        //print(currentSpawnPoints.Count);
+        print(starSpawnPoints.Count);
+        print(currentSpawnPoints.Count);
 
     }
     public bool HasObstacleHit(Vector2 spawnPosition, float rad)
@@ -195,6 +189,7 @@ public class Spawner : MonoBehaviour
                             key.transform.position = spawnPosition;
                             currentSpawnPoints.RemoveAt(rand);
                             key.SetUp(i, gateTypes[i], this);
+                            spawnedObjects.Add(key.gameObject);
                             break;
                         }
                     }
@@ -203,7 +198,6 @@ public class Spawner : MonoBehaviour
                         break;
                     }
                 }
-                gateCount++;
             }
         }
 
@@ -229,8 +223,6 @@ public class Spawner : MonoBehaviour
                     spawnedObjects.Add(coin.gameObject);
                     coin.transform.position = spawnPosition;
                     currentCoinSpawn++;
-                    print("355t245245425");
-
                 }
                 else
                 {
@@ -307,6 +299,13 @@ public class Spawner : MonoBehaviour
                 item.gameObject.SetActive(false);
             }
         }
+        foreach (var item in spawnedObjects)
+        {
+            if (item)
+            {
+                item.gameObject.SetActive(false);
+            }
+        }    
         if (floorSpawnRef)
         {
             floorSpawnRef.gameObject.SetActive(false);
@@ -441,7 +440,13 @@ public class Spawner : MonoBehaviour
                 item.RestartShape();
             }
         }
-
+        foreach (var item in spawnedObjects)
+        {
+            if (item)
+            {
+                item.gameObject.SetActive(true);
+            }
+        }
         if (floorSpawnRef)
         {
             floorSpawnRef.gameObject.SetActive(true);
@@ -456,21 +461,21 @@ public class Spawner : MonoBehaviour
     //{
     //    Gizmos.color = Color.red;
     //    int segments = 32;
-    //    for (float j = 18.8f; j > -2; j -= spawnDiff)
+    //    for (float j = 19f; j > -2; j -= shapeSpawnDiff)
     //    {
-    //        for (float k = -12; k < 13; k += spawnDiff)
+    //        for (float k = -13.5f; k < 13; k += shapeSpawnDiff)
     //        {
     //            Vector2 spawnPosition = new Vector2(k, j);
 
-    //            // Check if another object exists here
-    //            Collider2D hit = Physics2D.OverlapCircle(
-    //                spawnPosition,
-    //                spawnDiff,
-    //                obstacleLayer
-    //            );
+    //            Check if another object exists here
+    //           Collider2D hit = Physics2D.OverlapCircle(
+    //               spawnPosition,
+    //               2f,
+    //               obstacleLayer
+    //           );
     //            if (hit == null)
     //            {
-    //                DrawCircle(spawnPosition, spawnDiff, segments);
+    //                DrawCircle(spawnPosition, 2f, segments);
 
     //            }
     //        }

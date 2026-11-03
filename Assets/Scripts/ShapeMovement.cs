@@ -4,6 +4,7 @@ using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 using static FaceExpressionManager;
+using static UnityEngine.GraphicsBuffer;
 
 public class ShapeMovement : MonoBehaviour
 {
@@ -37,6 +38,8 @@ public class ShapeMovement : MonoBehaviour
     private float nearbyRadius = 4f;
     private int[] irritatedCount = new int[3] {1, 3, 6 };
     [SerializeField] private LayerMask characterLayer;
+    private string colliderObjName = string.Empty;
+    private Vector2 prevPointPos = Vector2.zero;
 
     [Header("Obstacle Detection")]
     private float[] obstacleDistance = new float[2] {1.5f, 2.5f};
@@ -86,8 +89,8 @@ public class ShapeMovement : MonoBehaviour
             spawner.CurrentSelectedShape = this;
             ShapeSelectedEvent?.Invoke();
             StartLine(transform.position);
+            moveIndex = 0;
             linePositions = new Vector3[0];
-
             if (abilityCodes.Contains(2))
             {
                 moveHIntTrans.gameObject.SetActive(true);
@@ -243,8 +246,6 @@ public class ShapeMovement : MonoBehaviour
         isAbilityHit = false;
         minDistance = 1f;
         startMovement = false;
-        moveIndex = 0;
-        linePositions = new Vector3[0];
         prevPos = transform.position;
         lineRenderer.positionCount = 1;
         lineRenderer.SetPosition(0, position);
@@ -294,9 +295,10 @@ public class ShapeMovement : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Objects") || collision.gameObject.CompareTag("Obstacle") || collision.gameObject.CompareTag("Gate"))
             {
+                colliderObjName = collision.gameObject.name;
                 dizzyTimer = 2f;
-                isDizzy = true;
                 ResetEvent();
+                isDizzy = true;
                 StartLine(transform.position);
                 if (spawner)
                 {
@@ -315,6 +317,42 @@ public class ShapeMovement : MonoBehaviour
             } 
         }
     }
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (isDizzy)
+        {
+            if (!string.IsNullOrEmpty(collision.gameObject.name) && !string.IsNullOrEmpty(colliderObjName))
+            {
+                if (string.Equals(colliderObjName, collision.gameObject.name))
+                {
+                    moveIndex--;
+                    if (moveIndex < 0)
+                        moveIndex = 0;
+                    prevPointPos = linePositions[moveIndex];
+                    Vector2 currentPos = transform.position;
+                    // Get normalized direction
+                    Vector2 direction = (prevPointPos - currentPos).normalized;
+                    Vector2 newPos = direction * 0.5f;
+
+                    float distance = Vector2.Distance(newPos, transform.position);
+                    if (distance > 0)
+                        transform.position = currentPos + newPos;
+                    else
+                    {
+                        transform.position = prevPointPos;
+                    }
+                }
+                else
+                {
+                    colliderObjName = string.Empty;
+                }
+            }
+            else
+            {
+                colliderObjName = string.Empty;
+            }
+        }
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (startMovement)
@@ -328,6 +366,7 @@ public class ShapeMovement : MonoBehaviour
     }
     private void ResetEvent()
     {
+        
         if (abilityCodes.Count > 0)
         {
             abilityManager.AbilityUsed(true);

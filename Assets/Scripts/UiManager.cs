@@ -40,6 +40,8 @@ public class UiManager : MonoBehaviour
 
 
 
+    [SerializeField] private Sprite[] targetSprites;
+    [SerializeField] private Image targetIcon;
     [SerializeField] private Text targetText;
     [SerializeField] private Text levelText;
     [SerializeField] private Image targetFill;
@@ -100,6 +102,11 @@ public class UiManager : MonoBehaviour
         TweenPanelStatus(abilityHolder, isFinal, time);
     }
     
+    public void GoalIconSetUp(ShapeCode code)
+    {
+        Sprite sp = targetSprites[0];
+        targetIcon.sprite = sp;
+    }
 
     public void GoalShow(int goal, int total)
     {

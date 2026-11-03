@@ -29,7 +29,7 @@ public class GameManager : MonoBehaviour
         uiManager = UiManager.Instance;
         abilityManager = AbilityManager.Instance;
 
-        PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 5);
+        PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 6);
         //PlayerPrefs.SetInt(ShapeData.CoinCountPref, 201);
         //PlayerPrefs.SetInt(ShapeData.TutorialCodePref, 5);
 
@@ -112,6 +112,7 @@ public class GameManager : MonoBehaviour
             int num = leveldata.TargetData[i].totalCount;
             totalGoal[i] = num;
         }
+        uiManager.GoalIconSetUp(leveldata.TargetData[0].goalShapeCode);
         uiManager.GoalShow(currentGoal[0], totalGoal[0]);
         currentLife = 3;
         uiManager.LifeStatus(currentLife, true);
