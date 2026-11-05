@@ -86,6 +86,7 @@ public class ShapeMovement : MonoBehaviour
         {
             gameObject.layer = 0;
             hasSelected = true;
+            ObstacleMove.ShapeSelectedObsMoveEvent?.Invoke(false);
             spawner.CurrentSelectedShape = this;
             ShapeSelectedEvent?.Invoke();
             StartLine(transform.position);
@@ -373,6 +374,7 @@ public class ShapeMovement : MonoBehaviour
         }
         hasSelected = false;
         spawner.CurrentSelectedShape = null;
+        ObstacleMove.ShapeSelectedObsMoveEvent?.Invoke(true);
         ShapeSelectedEvent?.Invoke();
     }
 
@@ -447,13 +449,8 @@ public class ShapeMovement : MonoBehaviour
     }
 
 
-
-
-
-
-    private void OnDisable()
+    private void OnDestroy()
     {
         ShapeSelectedEvent -= ChangeColor;
-
     }
 }

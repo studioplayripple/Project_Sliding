@@ -14,7 +14,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private AudioSource[] audioSfx;
 
     [Header("Spawn Settings")]
-    private float shapeSpawnDiff = 3.5f;
+    private float shapeSpawnDiff = 3f;
     private float starSpawnDiff = 1.5f;
 
     [Header("Collision")]

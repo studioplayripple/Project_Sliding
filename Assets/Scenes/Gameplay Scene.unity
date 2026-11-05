@@ -3572,7 +3572,7 @@ MonoBehaviour:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: 0
+      m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     shapePrefab: {fileID: 3418917816129247098, guid: 59fcf70ed9500e64c83be060c610b955, type: 3}
@@ -3742,7 +3742,7 @@ MonoBehaviour:
       totalCount: 3
     maxShapeCount: 3
     maxCoinSpawn: 8
-    maxPoints: 60
+    maxPoints: 200
     obstacleIndex: 0
     ObstacleLevel: 0
   - TargetData:
@@ -3750,7 +3750,7 @@ MonoBehaviour:
       totalCount: 5
     maxShapeCount: 5
     maxCoinSpawn: 6
-    maxPoints: 60
+    maxPoints: 200
     obstacleIndex: 1
     ObstacleLevel: 0
   - TargetData:
@@ -3758,15 +3758,15 @@ MonoBehaviour:
       totalCount: 7
     maxShapeCount: 7
     maxCoinSpawn: 10
-    maxPoints: 50
+    maxPoints: 200
     obstacleIndex: 2
     ObstacleLevel: 0
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 9
-    maxShapeCount: 9
+      totalCount: 4
+    maxShapeCount: 4
     maxCoinSpawn: 10
-    maxPoints: 50
+    maxPoints: 150
     obstacleIndex: 3
     ObstacleLevel: 0
   - TargetData:
@@ -3774,39 +3774,39 @@ MonoBehaviour:
       totalCount: 6
     maxShapeCount: 6
     maxCoinSpawn: 12
-    maxPoints: 40
+    maxPoints: 120
     obstacleIndex: 4
     ObstacleLevel: 0
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 11
-    maxShapeCount: 11
+      totalCount: 7
+    maxShapeCount: 7
     maxCoinSpawn: 15
-    maxPoints: 50
+    maxPoints: 100
     obstacleIndex: 5
-    ObstacleLevel: 0
-  - TargetData:
-    - goalShapeCode: 1
-      totalCount: 8
-    maxShapeCount: 8
-    maxCoinSpawn: 17
-    maxPoints: 40
-    obstacleIndex: 6
-    ObstacleLevel: 0
-  - TargetData:
-    - goalShapeCode: 1
-      totalCount: 13
-    maxShapeCount: 13
-    maxCoinSpawn: 20
-    maxPoints: 50
-    obstacleIndex: 7
     ObstacleLevel: 0
   - TargetData:
     - goalShapeCode: 1
       totalCount: 10
     maxShapeCount: 10
+    maxCoinSpawn: 17
+    maxPoints: 100
+    obstacleIndex: 6
+    ObstacleLevel: 0
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 8
+    maxShapeCount: 8
     maxCoinSpawn: 20
-    maxPoints: 40
+    maxPoints: 90
+    obstacleIndex: 7
+    ObstacleLevel: 0
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 11
+    maxShapeCount: 11
+    maxCoinSpawn: 20
+    maxPoints: 100
     obstacleIndex: 8
     ObstacleLevel: 0
   - TargetData:
@@ -3814,88 +3814,96 @@ MonoBehaviour:
       totalCount: 15
     maxShapeCount: 15
     maxCoinSpawn: 23
-    maxPoints: 30
+    maxPoints: 80
     obstacleIndex: 9
+    ObstacleLevel: 0
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 9
+    maxShapeCount: 9
+    maxCoinSpawn: 25
+    maxPoints: 90
+    obstacleIndex: 10
+    ObstacleLevel: 0
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 11
+    maxShapeCount: 11
+    maxCoinSpawn: 25
+    maxPoints: 70
+    obstacleIndex: 11
+    ObstacleLevel: 0
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 13
+    maxShapeCount: 13
+    maxCoinSpawn: 30
+    maxPoints: 70
+    obstacleIndex: 12
     ObstacleLevel: 0
   - TargetData:
     - goalShapeCode: 1
       totalCount: 12
     maxShapeCount: 12
-    maxCoinSpawn: 25
-    maxPoints: 40
-    obstacleIndex: 10
-    ObstacleLevel: 0
-  - TargetData:
-    - goalShapeCode: 1
-      totalCount: 17
-    maxShapeCount: 17
-    maxCoinSpawn: 25
-    maxPoints: 40
-    obstacleIndex: 11
-    ObstacleLevel: 0
-  - TargetData:
-    - goalShapeCode: 1
-      totalCount: 20
-    maxShapeCount: 20
     maxCoinSpawn: 30
-    maxPoints: 35
+    maxPoints: 60
     obstacleIndex: 0
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 24
-    maxShapeCount: 24
-    maxCoinSpawn: 30
-    maxPoints: 40
+      totalCount: 15
+    maxShapeCount: 15
+    maxCoinSpawn: 35
+    maxPoints: 50
     obstacleIndex: 1
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 22
-    maxShapeCount: 22
+      totalCount: 13
+    maxShapeCount: 13
     maxCoinSpawn: 35
-    maxPoints: 50
+    maxPoints: 70
     obstacleIndex: 2
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 28
-    maxShapeCount: 28
-    maxCoinSpawn: 35
-    maxPoints: 40
+      totalCount: 16
+    maxShapeCount: 16
+    maxCoinSpawn: 40
+    maxPoints: 50
     obstacleIndex: 3
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 25
-    maxShapeCount: 25
+      totalCount: 14
+    maxShapeCount: 14
     maxCoinSpawn: 40
-    maxPoints: 50
+    maxPoints: 70
     obstacleIndex: 4
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 28
-    maxShapeCount: 28
-    maxCoinSpawn: 40
-    maxPoints: 35
-    obstacleIndex: 4
-    ObstacleLevel: 1
-  - TargetData:
-    - goalShapeCode: 1
-      totalCount: 33
-    maxShapeCount: 33
+      totalCount: 17
+    maxShapeCount: 17
     maxCoinSpawn: 45
-    maxPoints: 35
-    obstacleIndex: 4
+    maxPoints: 80
+    obstacleIndex: 5
     ObstacleLevel: 1
   - TargetData:
     - goalShapeCode: 1
-      totalCount: 31
-    maxShapeCount: 31
+      totalCount: 20
+    maxShapeCount: 20
     maxCoinSpawn: 50
-    maxPoints: 35
-    obstacleIndex: 4
+    maxPoints: 60
+    obstacleIndex: 6
+    ObstacleLevel: 1
+  - TargetData:
+    - goalShapeCode: 1
+      totalCount: 18
+    maxShapeCount: 18
+    maxCoinSpawn: 50
+    maxPoints: 90
+    obstacleIndex: 7
     ObstacleLevel: 1
   allBgSprites:
   - {fileID: 2930835725128623928, guid: 95765716aec3ad94bb2696f6e877cce4, type: 3}
@@ -6145,8 +6153,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000010729, y: 0.000022173}
-  m_SizeDelta: {x: 70, y: 70}
+  m_AnchoredPosition: {x: -0.0000057518, y: -0.000005722}
+  m_SizeDelta: {x: 66.49, y: 67.67}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1782047082
 MonoBehaviour:
@@ -6191,7 +6199,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 314c5bab1b8767848a7e8bfb611e2b35, type: 3}
+  m_Sprite: {fileID: 317650878836036756, guid: 6ef2d0d0a5480eb47a42546fb65c955a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
