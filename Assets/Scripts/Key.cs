@@ -30,7 +30,6 @@ public class Key : MonoBehaviour
             if (spawnerObj && shape && shape.startMovement)
             {
                 spawnerObj.KeyCollected(gateIndex);
-                Destroy(gameObject);
             }
         }
     }

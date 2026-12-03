@@ -1,6 +1,6 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VectorGraphics;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
@@ -10,6 +10,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private FloorDataRef[] floorDataRefPrefab;
 
     [SerializeField] private Key keyObjPrefab;
+    private int gateCount = 0;
 
     [SerializeField] private AudioSource[] audioSfx;
 
@@ -33,6 +34,7 @@ public class Spawner : MonoBehaviour
     public ShapeMovement CurrentSelectedShape;
     public int drawPoints = 0;
     private List<GameObject> spawnedObjects = new List<GameObject>();
+    private List<GameObject> keyObjects = new List<GameObject>();
     private List<ShapeMovement> shapesRef = new List<ShapeMovement>();
     private bool isTutorial;
     private int tutorialCode = 0;
@@ -51,7 +53,7 @@ public class Spawner : MonoBehaviour
     {
         floorSpawnRef = Instantiate(floorDataRefPrefab[obstaclelevel], transform);
         floorSpawnRef.transform.localPosition = Vector2.zero;
-        yInstaPos = floorSpawnRef.SpawnYPosition(obsIndex);
+        yInstaPos = floorSpawnRef.SpawnYPosition(obsIndex, this);
         SpawnObject();
 
     }
@@ -72,7 +74,7 @@ public class Spawner : MonoBehaviour
 
                 Shape shape = SpawnPrefab(shapecode);
                 ShapeMovement spawnmove = Instantiate(shape.shapePrefab, transform);
-                float rotation = Random.Range(-40, 40);
+                float rotation = UnityEngine.Random.Range(-40, 40);
                 Quaternion rot = Quaternion.Euler(0, 0, rotation);
                 spawnmove.transform.position = spawnPosition;
                 spawnmove.transform.rotation = rot;
@@ -122,7 +124,7 @@ public class Spawner : MonoBehaviour
 
         for (int i = currentSpawnPoints.Count - 1; i > 0; i--)
         {
-            int randomIndex = Random.Range(0, i + 1);
+            int randomIndex = UnityEngine.Random.Range(0, i + 1);
             Vector2 temp = currentSpawnPoints[i];
             currentSpawnPoints[i] = currentSpawnPoints[randomIndex];
             currentSpawnPoints[randomIndex] = temp;
@@ -169,11 +171,11 @@ public class Spawner : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f);
         List<GateType> gateTypes = floorSpawnRef.CurrentFloorGateTypes();
-        int count = gateTypes.Count;
+        gateCount = gateTypes.Count;
         int max = 50;
-        if (count > 0)
+        if (gateCount > 0)
         {
-            for (int i = 0; i < gateTypes.Count; i++)
+            for (int i = 0; i < gateCount; i++)
             {
                 while (true)
                 {
@@ -189,7 +191,7 @@ public class Spawner : MonoBehaviour
                             key.transform.position = spawnPosition;
                             currentSpawnPoints.RemoveAt(rand);
                             key.SetUp(i, gateTypes[i], this);
-                            spawnedObjects.Add(key.gameObject);
+                            keyObjects.Add(key.gameObject);
                             break;
                         }
                     }
@@ -305,6 +307,13 @@ public class Spawner : MonoBehaviour
             {
                 item.gameObject.SetActive(false);
             }
+        }  
+        foreach (var item in keyObjects)
+        {
+            if (item)
+            {
+                item.gameObject.SetActive(false);
+            }
         }    
         if (floorSpawnRef)
         {
@@ -408,28 +417,17 @@ public class Spawner : MonoBehaviour
             TutorialManager.Instance.StartTutorial(points, colGrad);
         }
     }
-
-    private List<Vector2> TutorialPonts(Transform shape)
-    {
-        List<Vector2> points = new List<Vector2>();
-        Vector2 pos = shape.position;
-        points.Add(pos);
-
-        Vector2 pos2 = floorSpawnRef.HolePos();
-        points.Add(pos2);
-
-        return points;
-    }
-
     public void KeyCollected(int index)
     {
         floorSpawnRef.DisableGate(index, false);
+        keyObjects[index].SetActive(false);
     }
 
 
 
     public void RestartLevel()
     {
+        drawPoints = 0;
         HasGameRunning = true;
         CurrentSelectedShape = null;
         foreach (var item in shapesRef)
@@ -447,15 +445,48 @@ public class Spawner : MonoBehaviour
                 item.gameObject.SetActive(true);
             }
         }
-        if (floorSpawnRef)
+        foreach (var item in keyObjects)
+        {
+            if (item)
+            {
+                item.gameObject.SetActive(true);
+            }
+        }
+        if (floorSpawnRef != null)
         {
             floorSpawnRef.gameObject.SetActive(true);
+            floorSpawnRef.RestartLevel();
+        }
+        for (int i = 0; i < gateCount; i++)
+        {
+            floorSpawnRef.DisableGate(i, true);
         }
     }
 
+    public bool RocketAbility()
+    {
+        bool status = false;
+        if(floorSpawnRef != null)
+        {
+            status = floorSpawnRef.DisableObstacle();
+        }
+        return status;
+    }
 
-
-
+    public bool WandAbility()
+    {
+        bool status = false;
+        foreach (var item in shapesRef)
+        {
+            if (item.gameObject.activeInHierarchy)
+            {
+                item.ShapeOut();
+                status = true;
+                break;
+            }
+        }
+        return status;
+    }
 
     //private void OnDrawGizmos()
     //{

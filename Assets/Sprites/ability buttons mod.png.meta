@@ -135,12 +135,12 @@ TextureImporter:
       name: ability buttons mod_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 68
-        width: 529
-        height: 282
+        x: 51
+        y: 0
+        width: 430
+        height: 432
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -157,12 +157,12 @@ TextureImporter:
       name: ability buttons mod_1
       rect:
         serializedVersion: 2
-        x: 544
-        y: 69
-        width: 506
-        height: 282
+        x: 590
+        y: 0
+        width: 429
+        height: 432
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -179,12 +179,12 @@ TextureImporter:
       name: ability buttons mod_2
       rect:
         serializedVersion: 2
-        x: 1060
-        y: 68
-        width: 532
-        height: 286
+        x: 1141
+        y: 0
+        width: 433
+        height: 432
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -197,11 +197,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: ability buttons mod_3
+      rect:
+        serializedVersion: 2
+        x: 1675
+        y: 0
+        width: 449
+        height: 432
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e663d6bac433e4ab9ea56ca6206acb
+      internalID: 1428656137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5591a899fc0dea64191f96b23bcac68b
     internalID: 0
     vertices: []
     indices: 
@@ -209,11 +231,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":500.0,"y":432.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       ability buttons mod_0: 4909802240253776241
       ability buttons mod_1: 4899288554029398681
       ability buttons mod_2: -4325192847361859332
+      ability buttons mod_3: 1428656137
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
