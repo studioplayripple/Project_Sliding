@@ -23,22 +23,22 @@ public class GameManager : MonoBehaviour
     private int currentLife;
     void Start()
     {
-
-
         shapeData = ShapeData.Instance;
         uiManager = UiManager.Instance;
         abilityManager = AbilityManager.Instance;
 
-        //PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 13);
-        //PlayerPrefs.SetInt(ShapeData.CoinCountPref, 201);
+        //PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 19);
+        //PlayerPrefs.SetInt(ShapeData.FirstPlayPref, 0);
+        //PlayerPrefs.SetInt(ShapeData.CoinCountPref, 351);
         //PlayerPrefs.SetInt(ShapeData.TutorialCodePref, 5);
 
         float camSize = PlayerPrefs.GetFloat(ShapeData.CameraSizePref, 0);
         Camera.main.orthographicSize = camSize;
 
-        int ability1 = PlayerPrefs.GetInt(ShapeData.RepositionAbilityPref, 5);
-        int ability2 = PlayerPrefs.GetInt(ShapeData.MovementAbilityPref, 4);
-        int ability3 = PlayerPrefs.GetInt(ShapeData.MoveHintAbilityPref, 3);
+        int ability1 = PlayerPrefs.GetInt(ShapeData.SelectAbilityPref, 0);
+        int ability2 = PlayerPrefs.GetInt(ShapeData.RocketAbilityPref, 0);
+        int ability3 = PlayerPrefs.GetInt(ShapeData.WandAbilityPref, 0);
+        int ability4 = PlayerPrefs.GetInt(ShapeData.HammerAbilityPref, 0);
 
         int firstPlay = PlayerPrefs.GetInt(ShapeData.FirstPlayPref, 0);
         if(firstPlay == 0)
@@ -48,14 +48,17 @@ public class GameManager : MonoBehaviour
             totalCoin = 50;
             PlayerPrefs.SetInt(ShapeData.CoinCountPref, totalCoin);
 
-            ability1 = 5;
-            PlayerPrefs.SetInt(ShapeData.RepositionAbilityPref, ability1);
+            ability1 = 3;
+            PlayerPrefs.SetInt(ShapeData.SelectAbilityPref, ability1);
 
-            ability2 = 5;
-            PlayerPrefs.SetInt(ShapeData.MovementAbilityPref, ability2);
+            ability2 = 3;
+            PlayerPrefs.SetInt(ShapeData.RocketAbilityPref, ability2);
 
-            ability3 = 5;
-            PlayerPrefs.SetInt(ShapeData.MoveHintAbilityPref, ability3);
+            ability3 = 2;
+            PlayerPrefs.SetInt(ShapeData.WandAbilityPref, ability3);
+            
+            ability4 = 2;
+            PlayerPrefs.SetInt(ShapeData.HammerAbilityPref, ability3);
 
             PlayerPrefs.SetInt(ShapeData.FirstPlayPref, 10);
         }
@@ -67,22 +70,19 @@ public class GameManager : MonoBehaviour
         {
             ability1,
             ability2,
-            ability3
+            ability3,
+            ability4
         };
         levelNumber = PlayerPrefs.GetInt(ShapeData.LevelNumberPref, 0);
         abilityManager.SetUp(list, levelNumber, shapeSpawner);
-
         Leveldata leveldata = shapeData.allLevelData[levelNumber];
         LevelShapeCodes(leveldata);
     }
 
     private void LevelShapeCodes(Leveldata leveldata)
     {
-        int rand = Random.Range(0, shapeData.allBgSprites.Length);
-        Sprite bgimage = shapeData.allBgSprites[rand];
-        uiManager.SetUp(this, levelNumber, bgimage);
+        uiManager.SetUp(this, levelNumber);
         UiSetUp(leveldata);
-
         int maxShape = leveldata.maxShapeCount;
         List<ShapeCode> shapeCodes = new List<ShapeCode>();
         if (leveldata.TargetData.Length > 0)
@@ -92,13 +92,10 @@ public class GameManager : MonoBehaviour
                 shapeCodes = shapeData.AnyShapeCodes(maxShape);
             }
         }
-
         if(shapeCodes.Count > 0)
         {
             shapeSpawner.SpawnShapes(shapeCodes, leveldata.maxCoinSpawn, leveldata.maxPoints, leveldata.obstacleIndex, leveldata.ObstacleLevel);
         }
-        
-
     }
     private void UiSetUp(Leveldata leveldata)
     {
@@ -106,7 +103,6 @@ public class GameManager : MonoBehaviour
         int count = leveldata.TargetData.Length;
         totalGoal = new int[count];
         currentGoal = new int[count];
-
         for (int i = 0; i < count; i++)
         {
             int num = leveldata.TargetData[i].totalCount;
@@ -116,24 +112,19 @@ public class GameManager : MonoBehaviour
         uiManager.GoalShow(currentGoal[0], totalGoal[0]);
         currentLife = 3;
         uiManager.LifeStatus(currentLife, true);
-
         uiManager.CoinShow(totalCoin);
-
         uiManager.UppderHolderStatus(true, 0.5f);
     }
 
     public void UpdateGoal(ShapeCode code)
     {
         currentGoal[0] += 1;
-
         if (currentGoal[0] >= totalGoal[0])
         {
+            print("Game Won");
             gameStatus = 1;
             currentGoal[0] = totalGoal[0];
-            print("Game Won");
             GameEnded();
-
-
         }
         uiManager.GoalShow(currentGoal[0], totalGoal[0]);
     }
@@ -144,12 +135,10 @@ public class GameManager : MonoBehaviour
             currentLife -= num;
         }
         uiManager.LifeStatus(currentLife, false);
-
         if(currentLife <= 0)
         {
             gameStatus = 0;
             GameEnded();
-
         }
     }
 
@@ -161,7 +150,19 @@ public class GameManager : MonoBehaviour
 
     private void GameOver()
     {
-        int drawpoint = shapeSpawner.drawPoints;
+        int rand = Random.Range(7, 11);
+        if (currentLife == 2)
+        {
+            rand = Random.Range(5, 9);
+        }else if(currentLife == 1)
+        {
+            rand = Random.Range(4, 7);
+        }else if(currentLife == 0)
+        {
+            rand = Random.Range(3, 5);
+        }
+
+        int drawpoint = shapeSpawner.drawPoints * rand;
         uiManager.GameOver(gameStatus, drawpoint);
         shapeSpawner.GameOver();
     }

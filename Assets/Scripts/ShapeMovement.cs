@@ -13,7 +13,6 @@ public class ShapeMovement : MonoBehaviour
     [SerializeField] private Color disableColor;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private LayerMask holeLayer;
-    [SerializeField] private Transform moveHIntTrans;
     [SerializeField] private FaceExpressionManager faceExpressionManager;
 
     public ShapeCode ThisShapeCode { get; private set; }
@@ -22,6 +21,7 @@ public class ShapeMovement : MonoBehaviour
     private float minDistance = 1f;
     private float speed = 15f;
     private int maxPoints = 100;
+    private bool isSelected = false;
 
     private Vector3[] linePositions;
     private int moveIndex = 0;
@@ -29,10 +29,6 @@ public class ShapeMovement : MonoBehaviour
     private float currentSpeed = 0;
     private Spawner spawner;
     private bool hasSelected = false;
-
-    private AbilityManager abilityManager;
-    private List<int> abilityCodes = new List<int>();
-    private bool isAbilityHit = false;
 
     [Header("Nearby Character Detection")]
     private float nearbyRadius = 4f;
@@ -58,19 +54,14 @@ public class ShapeMovement : MonoBehaviour
         currentSpeed = 0;
         startMovement = false;
         isDizzy = false;
-        isAbilityHit = false;
         transform.position = startPos;
         hasSelected = false;
         minDistance = 1f;
-        abilityCodes.Clear();
         linePositions = new Vector3[0];
     }
 
     public void SetUp(ShapeCode code, int maxpoint, Gradient colgrad, Spawner sp)
     {
-        abilityManager = AbilityManager.Instance;
-        moveHIntTrans.gameObject.SetActive(false);
-
         minDistance = 1f;
         lineRenderer.colorGradient = colgrad;
         maxPoints = maxpoint;
@@ -84,6 +75,7 @@ public class ShapeMovement : MonoBehaviour
     {
         if (spawner.HasGameRunning && (spawner.CurrentSelectedShape == null || hasSelected))
         {
+            isSelected = true;
             gameObject.layer = 0;
             hasSelected = true;
             ObstacleMove.ShapeSelectedObsMoveEvent?.Invoke(false);
@@ -92,29 +84,16 @@ public class ShapeMovement : MonoBehaviour
             StartLine(transform.position);
             moveIndex = 0;
             linePositions = new Vector3[0];
-            if (abilityCodes.Contains(2))
-            {
-                moveHIntTrans.gameObject.SetActive(true);
-            }
         }
-    }
-
-    private void OnMouseDrag()
-    {
-        if (spawner.HasGameRunning && (spawner.CurrentSelectedShape == null || hasSelected))
-            UpdateLine();
     }
 
     private void OnMouseUp()
     {
         if (spawner.HasGameRunning && (spawner.CurrentSelectedShape == null || hasSelected))
         {
+            isSelected = false;
             currentSpeed = speed;
             bool status = HasHole();
-            if(status || abilityCodes.Contains(0))
-            {
-                status = true;
-            }
             startMovement = status;
             if (startMovement)
                 spawner.drawPoints += linePositions.Length;
@@ -124,9 +103,6 @@ public class ShapeMovement : MonoBehaviour
             }
 
         }
-        moveHIntTrans.gameObject.SetActive(false);
-        moveHIntTrans.position = transform.position;
-
     }
 
     private bool HasHole()
@@ -169,6 +145,11 @@ public class ShapeMovement : MonoBehaviour
                     StartLine(transform.position);
                 }
             }
+        }
+        else
+        {
+            if (spawner.HasGameRunning && isSelected && (spawner.CurrentSelectedShape == null || hasSelected))
+                UpdateLine();
         }
         if (faceExpressionManager == null)
             return;
@@ -244,7 +225,6 @@ public class ShapeMovement : MonoBehaviour
 
     private void StartLine(Vector2 position)
     {
-        isAbilityHit = false;
         minDistance = 1f;
         startMovement = false;
         prevPos = transform.position;
@@ -260,35 +240,17 @@ public class ShapeMovement : MonoBehaviour
             Vector2 currentPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             if (Vector2.Distance(currentPos, prevPos) > minDistance)
             {
-                CheckForAbilityHint(currentPos);
-                if (!isAbilityHit) 
-                {
-                    minDistance = 0.2f;
-                    lineRenderer.positionCount++;
-                    lineRenderer.SetPosition(lineRenderer.positionCount - 1, currentPos);
-                    prevPos = currentPos;
-                    linePositions = new Vector3[lineRenderer.positionCount];
-                    lineRenderer.GetPositions(linePositions);
-                    if (abilityCodes.Contains(2))
-                    {
-                        moveHIntTrans.position = currentPos;
-                    }
-                }
+                minDistance = 0.2f;
+                lineRenderer.positionCount++;
+                lineRenderer.SetPosition(lineRenderer.positionCount - 1, currentPos);
+                prevPos = currentPos;
+                linePositions = new Vector3[lineRenderer.positionCount];
+                lineRenderer.GetPositions(linePositions);
             }
             
         }
     }
 
-    private void CheckForAbilityHint(Vector2 point)
-    {
-        if (abilityCodes.Contains(1) && !isAbilityHit)
-        {
-            if(spawner.HasObstacleHit(point, 1.5f))
-            {
-                isAbilityHit = true;
-            }
-        }
-    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -296,11 +258,15 @@ public class ShapeMovement : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Objects") || collision.gameObject.CompareTag("Obstacle") || collision.gameObject.CompareTag("Gate"))
             {
+                Vector2 collisionPoint = transform.position;
+                if(HeartLoseEffect.Instance != null)
+                {
+                    HeartLoseEffect.Instance.ActiveHeartLoseeffect(collisionPoint);
+                }
                 colliderObjName = collision.gameObject.name;
                 dizzyTimer = 2f;
-                ResetEvent();
                 isDizzy = true;
-                StartLine(transform.position);
+                ResetSelectShape();
                 if (spawner)
                 {
                     spawner.UpdateLifeCount(1);
@@ -308,14 +274,19 @@ public class ShapeMovement : MonoBehaviour
             }
             else if (collision.gameObject.CompareTag("Hole"))
             {
-                ResetEvent();
-                StartLine(transform.position);
-                gameObject.SetActive(false);
-                if (spawner)
-                {
-                    spawner.UpdateGoalCount(ThisShapeCode);
-                }
+                ShapeOut();
             } 
+        }
+    }
+
+    public void ShapeOut()
+    {
+        ResetEvent();
+        StartLine(transform.position);
+        gameObject.SetActive(false);
+        if (spawner)
+        {
+            spawner.UpdateGoalCount(ThisShapeCode);
         }
     }
     private void OnCollisionStay2D(Collision2D collision)
@@ -367,11 +338,6 @@ public class ShapeMovement : MonoBehaviour
     }
     private void ResetEvent()
     {
-        
-        if (abilityCodes.Count > 0)
-        {
-            abilityManager.AbilityUsed(true);
-        }
         hasSelected = false;
         spawner.CurrentSelectedShape = null;
         ObstacleMove.ShapeSelectedObsMoveEvent?.Invoke(true);
@@ -390,19 +356,6 @@ public class ShapeMovement : MonoBehaviour
         if (faceExpressionManager != null)
             faceExpressionManager.gameObject.SetActive(status);
         spriteRenderer.color = col;
-    }
-
-    public void AbilityCodeSetup(int index, bool status)
-    {
-        if (status && index >= 0)
-        {
-            if(!abilityCodes.Contains(index))
-                abilityCodes.Add(index);
-        }
-        else
-        {
-            abilityCodes.Clear();
-        }
     }
 
     // --------------------------------------------------
@@ -446,6 +399,12 @@ public class ShapeMovement : MonoBehaviour
         );
 
         return hit.collider != null;
+    }
+
+    public void ResetSelectShape()
+    {
+        ResetEvent();
+        StartLine(transform.position);
     }
 
 

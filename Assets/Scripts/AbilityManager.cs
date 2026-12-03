@@ -11,6 +11,7 @@ public class AbilityData
     public Sprite abilitySprite;
     public Button abilityButton;
     public Text abilityCountText;
+    public GameObject lockObj;
     public int abilityCount;
     public int unlockLevel;
     public string abilityName;
@@ -21,23 +22,11 @@ public class AbilityManager : MonoBehaviour
 {
     public static AbilityManager Instance;
     [SerializeField] private AbilityData[] abilityDataRef;
-    [SerializeField] private VideoClip[] abilityVideoClip;
-
-
-    [SerializeField] private Image abilityTuteBG;
-    [SerializeField] private Image abilityIcon;
-    [SerializeField] private Text abilityNameText;
-    [SerializeField] private VideoPlayer abilityVideoPlayer;
-    [SerializeField] private Text abilityDetailText;
-    [SerializeField] private Button abilityOkButton;
-
+    public LayerMask obstacleLayer;
 
     private Spawner spawner;
     private int currentlevel;
     private int currentAbilityActive = -1;
-    private int tutorialNum;
-
-    
 
     private void Awake()
     {
@@ -48,21 +37,11 @@ public class AbilityManager : MonoBehaviour
     }
     void Start()
     {
-        abilityTuteBG.DOFade(0, 0);
-        abilityTuteBG.gameObject.SetActive(false);
-        abilityVideoPlayer.gameObject.SetActive(false);
-        abilityDataRef[0].abilityButton.onClick.AddListener(RepositionAbility);
-        abilityDataRef[1].abilityButton.onClick.AddListener(MovementAbility);
-        abilityDataRef[2].abilityButton.onClick.AddListener(MoveHintAbility);
-
-        abilityOkButton.onClick.AddListener(DisableAbilityTutorial);
-        ShapeMovement.ShapeSelectedEvent += CheckForSelectedShape;
+        abilityDataRef[0].abilityButton.onClick.AddListener(SelectAbility);
+        abilityDataRef[1].abilityButton.onClick.AddListener(RocketAbility);
+        abilityDataRef[2].abilityButton.onClick.AddListener(WandAbility);
+        abilityDataRef[3].abilityButton.onClick.AddListener(HammerAbility);
     }
-    private void OnDisable()
-    {
-        ShapeMovement.ShapeSelectedEvent -= CheckForSelectedShape;
-    }
-
     public void SetUp(List<int> abilitycounts, int level, Spawner sp)
     {
         for (int i = 0; i < abilityDataRef.Length; i++)
@@ -78,36 +57,6 @@ public class AbilityManager : MonoBehaviour
         spawner = sp;
         currentAbilityActive = -1;
         AbilityStatus();
-        CheckForSelectedShape();
-
-        tutorialNum = PlayerPrefs.GetInt(ShapeData.AbilityTutorialPref, 0);
-        for (int i = 0; i < abilityDataRef.Length; i++)
-        {
-            if(currentlevel == abilityDataRef[i].unlockLevel && tutorialNum == i)
-            {
-                AbilityTutorial(tutorialNum);
-                tutorialNum++;
-                break;
-            }
-        }
-
-    }
-
-    private void AbilityTutorial(int index)
-    {
-        spawner.HasGameRunning = false;
-        abilityTuteBG.gameObject.SetActive(true);
-        abilityVideoPlayer.gameObject.SetActive(false);
-        abilityIcon.sprite = abilityDataRef[index].abilitySprite;
-        abilityNameText.text = abilityDataRef[index].abilityName;
-        abilityDetailText.text = abilityDataRef[index].abilityDetails;
-        abilityVideoPlayer.clip = abilityVideoClip[index];
-        abilityTuteBG.DOFade(0.95f, 0.5f).OnComplete(() =>
-        {
-            abilityVideoPlayer.gameObject.SetActive(true);
-            abilityVideoPlayer.Play();
-
-        });
     }
 
 
@@ -121,44 +70,109 @@ public class AbilityManager : MonoBehaviour
         }
     }
 
-    private void CheckForSelectedShape()
-    {
-        if (spawner == null)
-            return;
-        if(currentAbilityActive >= 0 && spawner.CurrentSelectedShape != null)
-        {
-            spawner.CurrentSelectedShape.AbilityCodeSetup(currentAbilityActive, true);
-        }
-    }
     private void AbilityStatus()
     {
         for (int i = 0; i < abilityDataRef.Length; i++)
         {
+            bool initial = false;
             bool isActive = false;
-            if (abilityDataRef[i].unlockLevel <= currentlevel && abilityDataRef[i].abilityCount > 0)
+            if (abilityDataRef[i].unlockLevel <= currentlevel)
             {
-                isActive = true;
+                initial = true;
+                if (abilityDataRef[i].abilityCount > 0)
+                    isActive = true;
+            }
+            else
+            {
+                abilityDataRef[i].abilityCountText.text = $"Lv {abilityDataRef[i].unlockLevel}";
             }
             abilityDataRef[i].abilityButton.interactable = isActive;
+            abilityDataRef[i].lockObj.SetActive(!initial);
         }
     }
-    private void RepositionAbility()
+    private void SelectAbility()
     {
         currentAbilityActive = 0;
-        CheckForSelectedShape();
-        SetButtonsDisable();
+        if (spawner != null && spawner.CurrentSelectedShape != null)
+        {
+            spawner.CurrentSelectedShape.ResetSelectShape();
+            AbilityUsed(true);
+        }
+        
     }
-    private void MovementAbility()
+    private void RocketAbility()
     {
         currentAbilityActive = 1;
-        CheckForSelectedShape();
-        SetButtonsDisable();
+        if (spawner != null)
+        {
+            if (spawner.RocketAbility())
+            {
+                AbilityUsed(true);
+            }
+        }
     }
-    private void MoveHintAbility()
+    private void WandAbility()
     {
         currentAbilityActive = 2;
-        CheckForSelectedShape();
-        SetButtonsDisable();
+        if (spawner != null)
+        {
+            bool isused = false;
+            if (spawner.CurrentSelectedShape != null)
+            {
+                spawner.CurrentSelectedShape.ShapeOut();
+                isused = true;
+            }
+            else
+            {
+                if (spawner.WandAbility())
+                {
+                    isused = true;
+                }
+            }
+            AbilityUsed(isused);
+        }
+    }
+    private void HammerAbility()
+    {
+        if(currentAbilityActive != 3)
+        {
+            currentAbilityActive = 3;
+            SetButtonsDisable();
+        }
+        else
+        {
+            ResetActiveAbility();
+        }
+        
+    }
+    private void Update()
+    {
+        if(currentAbilityActive == 3)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                Vector2 screenPosition = Input.mousePosition;
+
+                Vector2 worldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
+
+                //Collider2D hit = Physics2D.OverlapCircle(worldPosition, 1, obstacleLayer);
+                //if (hit != null)
+                //{
+
+                //}
+
+                RaycastHit2D hitobj = Physics2D.Raycast(worldPosition, Vector2.zero, 10f, obstacleLayer);
+                if (hitobj.collider != null && hitobj.collider is PolygonCollider2D && (hitobj.transform.CompareTag("Obstacle") || hitobj.transform.gameObject.CompareTag("Gate")))
+                {
+                    hitobj.transform.gameObject.SetActive(false);
+                    AbilityUsed(true);
+                }
+                else
+                {
+                    ResetActiveAbility();
+                }
+            }
+        }
     }
 
     private void SetButtonsDisable()
@@ -182,25 +196,24 @@ public class AbilityManager : MonoBehaviour
     }
     private void ResetActiveAbility()
     {
+        abilityDataRef[currentAbilityActive].abilityButton.interactable = true;
         currentAbilityActive = -1;
-        if (spawner.CurrentSelectedShape != null)
-        {
-            spawner.CurrentSelectedShape.AbilityCodeSetup(currentAbilityActive, false);
-        }
         AbilityStatus();
     }
-    private void DisableAbilityTutorial()
-    {
-        spawner.HasGameRunning = true;
-        abilityTuteBG.gameObject.SetActive(false);
-        abilityVideoPlayer.gameObject.SetActive(false);
-        PlayerPrefs.SetInt(ShapeData.AbilityTutorialPref, tutorialNum);
-    }
 
+    public Sprite AbilitySprite(int index)
+    {
+        return abilityDataRef[index].abilitySprite;
+    }
+    public string AbilityName(int index)
+    {
+        return abilityDataRef[index].abilityName;
+    }
     private void OnDestroy()
     {
-        PlayerPrefs.SetInt(ShapeData.RepositionAbilityPref, abilityDataRef[0].abilityCount);
-        PlayerPrefs.SetInt(ShapeData.MovementAbilityPref, abilityDataRef[1].abilityCount);
-        PlayerPrefs.SetInt(ShapeData.MoveHintAbilityPref, abilityDataRef[2].abilityCount);
+        PlayerPrefs.SetInt(ShapeData.SelectAbilityPref, abilityDataRef[0].abilityCount);
+        PlayerPrefs.SetInt(ShapeData.RocketAbilityPref, abilityDataRef[1].abilityCount);
+        PlayerPrefs.SetInt(ShapeData.WandAbilityPref, abilityDataRef[2].abilityCount);
+        PlayerPrefs.SetInt(ShapeData.HammerAbilityPref, abilityDataRef[3].abilityCount);
     }
 }

@@ -1,6 +1,7 @@
 using DG.Tweening;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -38,6 +39,10 @@ public class UiManager : MonoBehaviour
     [SerializeField] private Text pointDrawnText;
     [SerializeField] private Image[] pointDrawnBGEffects;
 
+    [SerializeField] private GameObject giftHolder;
+    [SerializeField] private Image giftAbilityImage;
+    [SerializeField] private Text[] giftDataText;
+    private List<int> giftData = new List<int>();
 
 
     [SerializeField] private Sprite[] targetSprites;
@@ -64,13 +69,14 @@ public class UiManager : MonoBehaviour
     }
     private void Start()
     {
+        giftHolder.SetActive(false);
         gameOverButtons[0].onClick.AddListener(RetryLevel);
         gameOverButtons[1].onClick.AddListener(NextLevel);
         crossButton.onClick.AddListener(ExitGame);
     }
-    public void SetUp(GameManager gmmanager, int levelnum, Sprite bgimage)
+    public void SetUp(GameManager gmmanager, int levelnum)
     {
-        bgImage.sprite = bgimage;
+        giftHolder.SetActive(false);
         levelText.text = $"Level: {levelnum + 1}";
         gameManager = gmmanager;
         TweenPanelStatus(upperHolder, false, 0);
@@ -84,6 +90,7 @@ public class UiManager : MonoBehaviour
         {
             im.fillAmount = 0;
         }
+        giftData.Clear();
     }
 
     private void TweenPanelStatus(TweenPanel tweenpanel,bool isFinal, float time)
@@ -149,8 +156,52 @@ public class UiManager : MonoBehaviour
         starCount.text = num.ToString();
     }
 
+    private void ShowGiftData(int gamestatus, int drawpointCount)
+    {
+        bool isGift = false;
+        if (drawpointCount > 1000)
+        {
+            isGift = true;
+            if (giftData.Count == 0)
+            {
+                int coin = (drawpointCount / 200) * 25;
+                giftData.Add(coin);
+                int abilityindex = 0;
+                if (drawpointCount > 10000)
+                {
+                    abilityindex = UnityEngine.Random.Range(2, 4);
+                }
+                else if (drawpointCount > 7000)
+                {
+                    abilityindex = UnityEngine.Random.Range(1, 4);
+                }
+                else if (drawpointCount > 5000)
+                {
+                    abilityindex = UnityEngine.Random.Range(0, 3);
+                }
+                else if (drawpointCount > 3000)
+                {
+                    abilityindex = UnityEngine.Random.Range(0, 2);
+                }
+                giftData.Add(abilityindex);
+            }
+        }
+        giftHolder.SetActive(false);
+        if (gamestatus == 1 && isGift)
+        {
+            giftHolder.SetActive(true);
+            int coincount = giftData[0];
+            int abilityindex = giftData[1];
+            giftAbilityImage.sprite = AbilityManager.Instance.AbilitySprite(abilityindex);
+            string abilityname = AbilityManager.Instance.AbilityName(abilityindex);
+            giftDataText[0].text = $"+{coincount}";
+            giftDataText[1].text = abilityname;
+        }
+    }
+
     public void GameOver(int gamestatus, int drawpointCount)
     {
+        ShowGiftData(gamestatus, drawpointCount);
         audioSfx[gamestatus].Play();
         headingImage.sprite = headingSprites[0];
         bool iswin = false;
@@ -209,6 +260,40 @@ public class UiManager : MonoBehaviour
         int levelNumber = PlayerPrefs.GetInt(ShapeData.LevelNumberPref, 0);
         levelNumber++;
         PlayerPrefs.SetInt(ShapeData.LevelNumberPref, levelNumber);
+        if (giftData.Count > 0)
+        {
+            int coin = PlayerPrefs.GetInt(ShapeData.CoinCountPref, 0);
+            coin += giftData[0];
+            PlayerPrefs.SetInt(ShapeData.CoinCountPref, coin);
+
+            int abilityindex = giftData[1];
+            int count = 0;
+            if (abilityindex == 0)
+            {
+                count = PlayerPrefs.GetInt(ShapeData.SelectAbilityPref, 0);
+                count++;
+                PlayerPrefs.SetInt(ShapeData.SelectAbilityPref, count);
+            }
+            else if (abilityindex == 1)
+            {
+                count = PlayerPrefs.GetInt(ShapeData.RocketAbilityPref, 0);
+                count++;
+                PlayerPrefs.SetInt(ShapeData.RocketAbilityPref, count);
+            }
+            else if (abilityindex == 2)
+            {
+                count = PlayerPrefs.GetInt(ShapeData.WandAbilityPref, 0);
+                count++;
+                PlayerPrefs.SetInt(ShapeData.WandAbilityPref, count);
+            }
+            else if (abilityindex == 3)
+            {
+                count = PlayerPrefs.GetInt(ShapeData.HammerAbilityPref, 0);
+                count++;
+                PlayerPrefs.SetInt(ShapeData.HammerAbilityPref, count);
+            }
+        }
+        giftData.Clear();
         gameManager.LoadScene();
     }
 

@@ -51,18 +51,17 @@ public class ShapeData : MonoBehaviour
     public static ShapeData Instance;
     public Shape[] allShapes;
     public Leveldata[] allLevelData;
-    public Sprite[] allBgSprites;
 
     public static readonly string FirstPlayPref = "FirstPlayPref";
     public static readonly string TutorialCodePref = "TutorialCodePref";
     public static readonly string LevelNumberPref = "LevelNumberPref";
     public static readonly string CoinCountPref = "CoinCountPref";
-    public static readonly string CameraSizePref = "CameraSizePref";
-    public static readonly string AbilityTutorialPref = "AbilityTutorialPref";
+    public static readonly string CameraSizePref = "CameraSizePref1";
 
-    public static readonly string RepositionAbilityPref = "RepositionAbilityPref";
-    public static readonly string MovementAbilityPref = "MovementAbilityPref";
-    public static readonly string MoveHintAbilityPref = "MoveHintAbilityPref";
+    public static readonly string SelectAbilityPref = "SelectAbilityPref";
+    public static readonly string RocketAbilityPref = "RocketAbilityPref";
+    public static readonly string WandAbilityPref = "WandAbilityPref";
+    public static readonly string HammerAbilityPref = "HammerAbilityPref";
 
 
 
@@ -79,45 +78,32 @@ public class ShapeData : MonoBehaviour
     public List<ShapeCode> AnyShapeCodes(int totalCount)
     {
         int count = allShapes.Length;
-        int[] shapeCount = new int[count];
-        int max = totalCount / 3;
 
+        if (count == 0 || totalCount <= 0)
+            return new List<ShapeCode>();
 
         List<ShapeCode> shapeCodes = new List<ShapeCode>();
-        int currentcount = 0;
-        while (currentcount < totalCount)
+        int[] shapeCount = new int[count];
+
+        int max = Mathf.CeilToInt((float)totalCount / count);
+
+        for (int i = 0; i < totalCount; i++)
         {
-            int random = UnityEngine.Random.Range(0, count);
-            ShapeCode shapecode = allShapes[random].shapeCode;
-            if (totalCount < 6)
+            int random;
+
+            // Find a shape that has not reached its maximum
+            do
             {
-                for (int i = 0; i < 50; i++)
-                {
-                    if(shapeCodes.Contains(shapecode))
-                    {
-                        random = UnityEngine.Random.Range(0, count);
-                        shapecode = allShapes[random].shapeCode;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
+                random = UnityEngine.Random.Range(0, count);
             }
-            else
-            {
-                if(shapeCount.Length > random && shapeCount[random] >= max)
-                {
-                    continue;
-                }
-                else
-                {
-                    shapeCount[random]++;
-                }
-            }
-            shapeCodes.Add(shapecode);
-            currentcount++;
+            while (shapeCount[random] >= max);
+
+            ShapeCode shapeCode = allShapes[random].shapeCode;
+
+            shapeCount[random]++;
+            shapeCodes.Add(shapeCode);
         }
+
         return shapeCodes;
     }
 }

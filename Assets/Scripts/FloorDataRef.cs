@@ -13,7 +13,7 @@ public class FloorDataRef : MonoBehaviour
     [SerializeField] private Transform[] tutorialTrans;
 
     private Floors currentSelectedFloor = null;
-
+    private Spawner spawner;
 
     public void DisableMaskObjects()
     {
@@ -25,8 +25,9 @@ public class FloorDataRef : MonoBehaviour
     }
 
 
-    public Vector2 SpawnYPosition(int obsIndex)
+    public Vector2 SpawnYPosition(int obsIndex, Spawner sp)
     {
+        spawner = sp;
         SetObstacleHolder(obsIndex);
         Vector2 position = new Vector2(spawnYTrans[0].position.y, spawnYTrans[1].position.y);
         return position;
@@ -95,6 +96,29 @@ public class FloorDataRef : MonoBehaviour
         if(currentSelectedFloor != null)
         {
             currentSelectedFloor.DisableGateObject(index, status);
+        }
+        
+    }
+
+    public bool DisableObstacle()
+    {
+        bool status = false;
+        if(currentSelectedFloor != null && spawner != null)
+        {
+            int num = currentSelectedFloor.DisableRocketObstacle(spawner);
+            if(num >= 0)
+            {
+                status = true;
+            }
+        }
+        return status;
+    }
+
+    public void RestartLevel()
+    {
+        if (currentSelectedFloor != null)
+        {
+            currentSelectedFloor.RestartLevel();
         }
     }
 

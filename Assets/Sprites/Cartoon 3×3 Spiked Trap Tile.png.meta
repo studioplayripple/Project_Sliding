@@ -1,10 +1,25 @@
 fileFormatVersion: 2
-guid: 95765716aec3ad94bb2696f6e877cce4
+guid: f5bdb7a5367b88647ab228494b28cc0d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 2930835725128623928
-    second: Bg Image_0
+      213: 7196566675069272998
+    second: "Cartoon 3\xD73 Spiked Trap Tile_0"
+  - first:
+      213: 7770122877257539604
+    second: "Cartoon 3\xD73 Spiked Trap Tile_1"
+  - first:
+      213: 4824102359297756381
+    second: "Cartoon 3\xD73 Spiked Trap Tile_2"
+  - first:
+      213: -7102765457863075985
+    second: "Cartoon 3\xD73 Spiked Trap Tile_3"
+  - first:
+      213: 7942776855292667043
+    second: "Cartoon 3\xD73 Spiked Trap Tile_4"
+  - first:
+      213: 8208193946454904132
+    second: "Cartoon 3\xD73 Spiked Trap Tile_5"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,12 +61,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 80
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,7 +87,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -126,67 +141,133 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bg Image_0
+      name: "Cartoon 3\xD73 Spiked Trap Tile_0"
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 505
-        height: 1024
+        x: 80
+        y: 120
+        width: 7
+        height: 520
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 837e053509b6ca820800000000000000
-      internalID: 2930835725128623928
+      spriteID: 6a30bed03475fd360800000000000000
+      internalID: 7196566675069272998
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bg Image_1
+      name: "Cartoon 3\xD73 Spiked Trap Tile_1"
       rect:
         serializedVersion: 2
-        x: 515
+        x: 84
         y: 0
-        width: 505
-        height: 1024
+        width: 626
+        height: 690
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 9561a3a1307e259488ea37f737dbdc53
-      internalID: 1312379005
+      spriteID: 4106218c69505db60800000000000000
+      internalID: 7770122877257539604
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Bg Image_2
+      name: "Cartoon 3\xD73 Spiked Trap Tile_2"
       rect:
         serializedVersion: 2
-        x: 1030
-        y: 0
-        width: 505
-        height: 1024
+        x: 707
+        y: 126
+        width: 6
+        height: 512
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 36b97f99740f40745a47369f12026b78
-      internalID: 937205120
+      spriteID: ddc011e5987a2f240800000000000000
+      internalID: 4824102359297756381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Cartoon 3\xD73 Spiked Trap Tile_3"
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 80
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f671829b278ed6d90800000000000000
+      internalID: -7102765457863075985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Cartoon 3\xD73 Spiked Trap Tile_4"
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 19
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4e9ed97796a3e60800000000000000
+      internalID: 7942776855292667043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Cartoon 3\xD73 Spiked Trap Tile_5"
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 11
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44dc4f9c7ec59e170800000000000000
+      internalID: 8208193946454904132
       vertices: []
       indices: 
       edges: []
@@ -195,7 +276,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 287710e88ccdd264885f4a76aca2fef8
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -203,13 +284,14 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":505.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":10.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      Bg Image_0: 2930835725128623928
-      Bg Image_1: 1312379005
-      Bg Image_2: 937205120
+      "Cartoon 3\xD73 Spiked Trap Tile_0": 7196566675069272998
+      "Cartoon 3\xD73 Spiked Trap Tile_1": 7770122877257539604
+      "Cartoon 3\xD73 Spiked Trap Tile_2": 4824102359297756381
+      "Cartoon 3\xD73 Spiked Trap Tile_3": -7102765457863075985
+      "Cartoon 3\xD73 Spiked Trap Tile_4": 7942776855292667043
+      "Cartoon 3\xD73 Spiked Trap Tile_5": 8208193946454904132
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
