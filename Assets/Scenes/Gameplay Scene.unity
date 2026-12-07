@@ -2807,7 +2807,7 @@ MonoBehaviour:
     m_Bits: 144
   obstacleLayerMod:
     serializedVersion: 2
-    m_Bits: 145
+    m_Bits: 129
   HasGameRunning: 1
   CurrentSelectedShape: {fileID: 0}
   drawPoints: 0

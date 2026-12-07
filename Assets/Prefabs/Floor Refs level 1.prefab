@@ -4849,17 +4849,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6758709881716815313}
     m_Modifications:
-    - target: {fileID: 312113084490217830, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1125969087576538212, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1125969087576538212, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -14.75
+      value: -14.41
       objectReference: {fileID: 0}
     - target: {fileID: 1125969087576538212, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4896,22 +4892,6 @@ PrefabInstance:
     - target: {fileID: 3791570743523730668, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
       propertyPath: m_Name
       value: Hole
-      objectReference: {fileID: 0}
-    - target: {fileID: 5373392217762484116, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
-      propertyPath: m_Size.x
-      value: 14
-      objectReference: {fileID: 0}
-    - target: {fileID: 5373392217762484116, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
-      propertyPath: m_Size.y
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5373392217762484116, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7336223994657970835, guid: e9a43f631e3da5e46814807fb5bb8b4a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.52
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -104,7 +104,7 @@ public class Spawner : MonoBehaviour
             for (float k = -12f; k < 13; k += shapeSpawnDiff)
             {
                 Vector2 spawnPosition = new Vector2(k, j);
-                if (!HasObstacleHit(spawnPosition, 2f))
+                if (!HasObstacleHit(spawnPosition, 2f, obstacleLayer))
                 {
                     currentSpawnPoints.Add(spawnPosition);
                 }
@@ -115,7 +115,7 @@ public class Spawner : MonoBehaviour
             for (float k = -12; k < 13; k += starSpawnDiff)
             {
                 Vector2 spawnPosition = new Vector2(k, j);
-                if (!HasObstacleHit(spawnPosition, 1))
+                if (!HasObstacleHit(spawnPosition, 1, obstacleLayerMod))
                 {
                     starSpawnPoints.Add(spawnPosition);
                 }
@@ -137,13 +137,13 @@ public class Spawner : MonoBehaviour
         print(currentSpawnPoints.Count);
 
     }
-    public bool HasObstacleHit(Vector2 spawnPosition, float rad)
+    public bool HasObstacleHit(Vector2 spawnPosition, float rad, LayerMask mask)
     {
         bool hasObstacleHit = false;
         Collider2D hit = Physics2D.OverlapCircle(
                     spawnPosition,
                     rad,
-                    obstacleLayer
+                    mask
                 );
 
         if (hit != null)

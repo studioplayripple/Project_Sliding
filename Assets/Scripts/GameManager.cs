@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
         uiManager = UiManager.Instance;
         abilityManager = AbilityManager.Instance;
 
-        //PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 19);
+        PlayerPrefs.SetInt(ShapeData.LevelNumberPref, 19);
         //PlayerPrefs.SetInt(ShapeData.FirstPlayPref, 0);
         //PlayerPrefs.SetInt(ShapeData.CoinCountPref, 351);
         //PlayerPrefs.SetInt(ShapeData.TutorialCodePref, 5);
